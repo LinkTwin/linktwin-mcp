@@ -1,0 +1,26 @@
+{
+  "name": "linktwin",
+  "version": "1.3.0",
+  "description": "LinkTwin: short links and deep links that open YouTube, Amazon, Spotify and 100+ apps, QR codes, UTM links and click analytics.",
+  "mcpServers": {
+    "linktwin": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@linktwin/mcp@1.3.0"
+      ],
+      "env": {
+        "LINKTWIN_API_KEY": "${LINKTWIN_API_KEY}"
+      }
+    }
+  },
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "LinkTwin API key",
+      "description": "Your LinkTwin API key, from https://linktw.in/user/settings",
+      "envVar": "LINKTWIN_API_KEY",
+      "sensitive": true
+    }
+  ]
+}

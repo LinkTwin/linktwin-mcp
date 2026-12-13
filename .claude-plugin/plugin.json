@@ -1,0 +1,48 @@
+{
+  "name": "linktwin",
+  "displayName": "LinkTwin",
+  "version": "1.3.0",
+  "description": "Create short links and deep links that open YouTube, Amazon, Spotify and 100+ apps, QR codes, UTM links and click analytics with the LinkTwin MCP server.",
+  "author": {
+    "name": "LinkTwin",
+    "email": "hello@linktw.in",
+    "url": "https://linktw.in"
+  },
+  "homepage": "https://linktw.in/mcp-server",
+  "repository": "https://github.com/LinkTwin/linktwin-mcp",
+  "license": "MIT",
+  "keywords": [
+    "linktwin",
+    "mcp",
+    "deep-links",
+    "short-links",
+    "url-shortener",
+    "link-shortener",
+    "qr-code",
+    "utm",
+    "link-analytics",
+    "open-in-app",
+    "youtube",
+    "amazon",
+    "spotify"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://linktw.in/mcp-server",
+  "supportUrl": "https://github.com/LinkTwin/linktwin-mcp/issues",
+  "privacyPolicyUrl": "https://linktw.in/page/privacy",
+  "termsOfServiceUrl": "https://linktw.in/page/terms",
+  "network": {
+    "hosts": [
+      "linktw.in"
+    ]
+  },
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "LinkTwin API key",
+      "description": "Your API key from https://linktw.in/user/settings (API access is included on every plan)",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "in.linktw/mcp",
+  "title": "LinkTwin: Deep Links, Short Links and QR Codes",
+  "description": "Short links and deep links that open YouTube, Amazon, Spotify and 100+ apps, QR codes and analytics",
+  "version": "1.3.0",
+  "websiteUrl": "https://linktw.in/mcp-server",
+  "repository": {
+    "url": "https://github.com/LinkTwin/linktwin-mcp",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@linktwin/mcp",
+      "version": "1.3.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "LINKTWIN_API_KEY",
+          "description": "Your LinkTwin API key, from https://linktw.in/user/settings",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "LINKTWIN_BASE_URL",
+          "description": "Another LinkTwin address, only for testing (default https://linktw.in)",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string",
+          "default": "https://linktw.in"
+        }
+      ]
+    }
+  ]
+}

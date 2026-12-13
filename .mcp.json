@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "linktwin": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@linktwin/mcp@1.3.0"
+      ],
+      "env": {
+        "LINKTWIN_API_KEY": "${user_config.api_key}"
+      }
+    }
+  }
+}

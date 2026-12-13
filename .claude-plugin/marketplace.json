@@ -1,0 +1,25 @@
+{
+  "name": "linktwin",
+  "owner": {
+    "name": "LinkTwin",
+    "email": "hello@linktw.in",
+    "url": "https://linktw.in"
+  },
+  "description": "LinkTwin for Claude Code: the LinkTwin MCP server for deep links, short links, QR codes, UTM links and click analytics.",
+  "plugins": [
+    {
+      "name": "linktwin",
+      "source": "./",
+      "description": "Create short links and deep links that open YouTube, Amazon, Spotify and 100+ apps, QR codes, UTM links and click analytics with the LinkTwin MCP server.",
+      "category": "marketing",
+      "tags": [
+        "deep-links",
+        "short-links",
+        "qr-code",
+        "utm",
+        "link-analytics",
+        "mcp"
+      ]
+    }
+  ]
+}
