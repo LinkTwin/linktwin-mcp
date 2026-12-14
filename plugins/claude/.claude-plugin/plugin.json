@@ -26,15 +26,9 @@
     "amazon",
     "spotify"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://linktw.in/mcp-server",
   "supportUrl": "https://github.com/LinkTwin/linktwin-mcp/issues",
   "privacyPolicyUrl": "https://linktw.in/page/privacy",
-  "termsOfServiceUrl": "https://linktw.in/page/terms",
-  "network": {
-    "hosts": [
-      "mcp.linktw.in",
-      "linktw.in"
-    ]
-  }
+  "termsOfServiceUrl": "https://linktw.in/page/terms"
 }
