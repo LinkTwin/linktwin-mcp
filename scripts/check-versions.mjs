@@ -66,6 +66,7 @@ for (const [file, map] of servers) {
   for (const [name, entry] of Object.entries(map ?? {})) expect(`${file} mcpServers.${name} pin @linktwin/mcp@`, pinOf(entry), version);
 }
 expect(".claude-plugin/plugin.json version", read(".claude-plugin/plugin.json")?.version, version);
+expect("plugins/claude/.claude-plugin/plugin.json version", read("plugins/claude/.claude-plugin/plugin.json")?.version, version);
 expect(".cursor-plugin/plugin.json version", read(".cursor-plugin/plugin.json")?.version, version);
 expect("gemini-extension.json version", read("gemini-extension.json")?.version, version);
 for (const [i, plugin] of (read(".claude-plugin/marketplace.json")?.plugins ?? []).entries()) {
