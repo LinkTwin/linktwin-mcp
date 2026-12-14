@@ -9,25 +9,32 @@
 //   HOME=$(mktemp -d) node scripts/cli-unit.mjs
 //
 // (npm run test:cli:unit does this for you.)
+//
+// The output checks expect plain text. output.js turns colors on when it loads
+// if stdout is a terminal, so NO_COLOR is set before the CLI modules load: the
+// result is then the same in a terminal and in a pipe (a release run from a
+// terminal used to fail two checks here).
 
 import fs from "node:fs";
 import os from "node:os";
-import {
+
+process.env.NO_COLOR = "1";
+const {
   resolveCredentials,
   saveConfig,
   clearConfig,
   loadConfig,
   DEFAULT_BASE_URL,
   CONFIG_PATH,
-} from "../packages/cli/dist/config.js";
-import {
+} = await import("../packages/cli/dist/config.js");
+const {
   commaList,
   parseRefs,
   parseIntList,
   parseIntOption,
   mergeJsonData,
-} from "../packages/cli/dist/client.js";
-import { setJsonMode, isJsonMode, table, truncate, keyValue } from "../packages/cli/dist/output.js";
+} = await import("../packages/cli/dist/client.js");
+const { setJsonMode, isJsonMode, table, truncate, keyValue } = await import("../packages/cli/dist/output.js");
 
 // Refuse to run against a real home dir: this test writes/clears the config.
 if (os.homedir() === process.env.REAL_HOME_GUARD) {
@@ -162,8 +169,8 @@ step("output: json mode toggle and text helpers", () => {
 
   const t = table(["ID", "Name"], [[1, "alpha"], [2, "beta"]]);
   assert(t.includes("ID") && t.includes("alpha") && t.includes("─"), "table renders headers/rows/rule");
-  // Non-TTY (piped) run must emit no ANSI color codes.
-  assert(!t.includes("\x1b["), "table is plain when not a TTY (NO_COLOR-safe)");
+  // With NO_COLOR set (see the header), no ANSI color codes, terminal or not.
+  assert(!t.includes("\x1b["), "table is plain with NO_COLOR, terminal or not");
 
   assert(truncate("abcdefghij", 5).length <= 5, "truncate respects max length");
   assert(truncate("abcdefghij", 5).endsWith("…"), "truncate adds ellipsis");
